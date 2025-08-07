@@ -1,70 +1,36 @@
-# Getting Started with Create React App
+Split components
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+components if bigger in size then need to split the components into smaller components. Similarly if there are more props in one component then also we need to split the components.
+These 2 problems make it too hard to reuse (big components hard to reuse). Complex code hard to understand and use.
+Many Small components will result in confusing the codebase. Too abstracted when using small components.
 
-## Available Scripts
+4 criteria for splitting a Ui into components
 
-In the project directory, you can run:
+1. Components splitted based on the logical separation of content or layout of a web page.
+2. Make some of the components reusable.
+3. Each component has a defined responsibility.
+4. Personal coding style.
 
-### `npm start`
+1. When to create a new component
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Start with a relatively big component (not too big) , then split it inot smaller components as it becomes necessary.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
 
-### `npm test`
+1. Components splitted based on the logical separation of content or layout of a web page.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Does the component contain pieces of content or layout that dont belong together. (the its a good idea to create a new component)
 
-### `npm run build`
+2. Make some of the components reusable.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Is it possible to reuse part of the component then go with reusability.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+3. Each component has a defined responsibility.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Is the component doing too many different things. Does the component rely on too many props.
 
-### `npm run eject`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+General guidelines
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Creating a new component creates a new abstraction. Abstractions have a cost, because more abstractions require more mental energy to switch back and forth between components. So try not to create new components too early.
+Name a component according to what it does or what it displays. Never declare  a new component inside another component.
+Smaller components are more re-usable as larger components are less re-usable. 
